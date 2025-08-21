@@ -1,56 +1,53 @@
 package com.example.myapplication
 
 import android.os.Bundle
-import android.widget.*
+import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class MainActivity : AppCompatActivity() {
 
-    // Search components
-    private lateinit var searchView: SearchView
-    private lateinit var resultTextView: TextView
-
-    // New buttons
-    private lateinit var buttonShowAllGames: Button
-    private lateinit var buttonGenrePick: Button
+    private lateinit var searchBar: EditText
+    private lateinit var bottomNavigation: BottomNavigationView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        searchView = findViewById(R.id.searchView)
-        resultTextView = findViewById(R.id.resultTextView)
-
-        searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
-            override fun onQueryTextSubmit(query: String?): Boolean {
-                resultTextView.text = "You searched for: $query"
-                searchView.clearFocus()
-                return true
+        // Search bar
+        searchBar = findViewById(R.id.searchBar)
+        searchBar.setOnEditorActionListener { v, _, _ ->
+            val query = v.text.toString()
+            if (query.isNotEmpty()) {
+                Toast.makeText(this, "Searching for: $query", Toast.LENGTH_SHORT).show()
             }
-
-            override fun onQueryTextChange(newText: String?): Boolean {
-                if (newText.isNullOrEmpty()) {
-                    resultTextView.text = "Search results will appear here"
-                } else {
-                    resultTextView.text = "Searching for: $newText"
-                }
-                return true
-            }
-        })
-
-
-        buttonShowAllGames = findViewById(R.id.buttonShowAllGames)
-        buttonGenrePick = findViewById(R.id.buttonGenrePick)
-
-        // Set click listeners
-        buttonShowAllGames.setOnClickListener {
-            Toast.makeText(this, "Loading all games...", Toast.LENGTH_SHORT).show()
-            // TODO: Navigate to AllGamesActivity or Fragment
+            true
         }
 
-        buttonGenrePick.setOnClickListener {
-            Toast.makeText(this, "Opening genre picker...", Toast.LENGTH_SHORT).show()
-            // TODO: Open Genre Selection Screen
+        //  Bottom navigation
+        bottomNavigation = findViewById(R.id.bottom_navigation)
+        bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> {
+                    Toast.makeText(this, "Home clicked", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                R.id.nav_search -> {
+                    Toast.makeText(this, "Search clicked", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                R.id.nav_favourites -> {
+                    Toast.makeText(this, "Favourites clicked", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                else -> false
+            }
+        }
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_container, ItemListFragment())
+                .commit()
         }
     }
 }
