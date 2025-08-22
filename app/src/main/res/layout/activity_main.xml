@@ -22,7 +22,7 @@
                 android:id="@+id/appTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="GameRank"
+                android:text="VidGameCon"
                 android:textColor="@android:color/white"
                 android:textSize="20sp"
                 android:layout_gravity="center_vertical"
