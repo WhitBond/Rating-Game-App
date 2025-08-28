@@ -1,4 +1,5 @@
 package com.example.myapplication
-
-class Category {
-}
+data class Category(
+    val name: String,
+    val count: Int
+)

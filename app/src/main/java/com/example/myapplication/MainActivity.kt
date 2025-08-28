@@ -31,14 +31,21 @@ class MainActivity : AppCompatActivity() {
             when (item.itemId) {
                 R.id.nav_home -> {
                     Toast.makeText(this, "Home clicked", Toast.LENGTH_SHORT).show()
+
                     true
                 }
                 R.id.nav_search -> {
                     Toast.makeText(this, "Search clicked", Toast.LENGTH_SHORT).show()
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragment_container, CategoryFragment())
+                        .commit()
                     true
                 }
                 R.id.nav_favourites -> {
                     Toast.makeText(this, "Favourites clicked", Toast.LENGTH_SHORT).show()
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragment_container, ItemListFragment())
+                        .commit()
                     true
                 }
                 else -> false
